@@ -1,0 +1,13 @@
+<div class="pokedex">
+  <h1>Pokédex</h1>
+  <p *ngIf="pokemons.length === 0">Cargando...</p>
+  <div class="grid">
+    <div class="card" *ngFor="let p of pokemons">
+      <img [src]="p.sprites.front_default" [alt]="p.name" />
+      <h2>#{{ p.id }} {{ p.name }}</h2>
+      <div class="types">
+        <span class="type" *ngFor="let t of p.types">{{ t.type.name }}</span>
+      </div>
+    </div>
+  </div>
+</div>
